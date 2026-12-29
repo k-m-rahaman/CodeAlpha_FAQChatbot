@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klara — Instant answers, explained clearly.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='18' fill='%2316181c'/%3E%3Crect x='2.75' y='2.75' width='58.5' height='58.5' rx='17.25' fill='none' stroke='%2314b8a6' stroke-opacity='0.65' stroke-width='2'/%3E%3Ccircle cx='48' cy='16' r='4.5' fill='%2314b8a6'/%3E%3Cg transform='translate(14,15) scale(1.48)' fill='none' stroke='%23f5f5f2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3Cpath d='M8 9h8M8 13h5'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Smooth Cursor-Following Glow for Blank Space -->
+  <div id="cursorAura" class="cursor-aura" aria-hidden="true">
+    <div id="cursorAuraSpot" class="cursor-aura-spot"></div>
+  </div>
+
+  <!-- Sticky Header Shell -->
+  <header class="nav-shell">
+    <nav class="nav-bar liquid-glass" aria-label="Primary Navigation">
+      <a href="#workspace" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            <path d="M8 9h8M8 13h5" />
+          </svg>
+        </span>
+        <span class="brand-name">Klara</span>
+      </a>
+
+      <div class="pill-group nav-links" id="navPillGroup">
+        <span class="pill-slider" aria-hidden="true"></span>
+        <a href="#workspace" class="pill-item active" data-section="workspace">Assistant</a>
+        <a href="#features" class="pill-item" data-section="features">Architecture</a>
+        <a href="#directory" class="pill-item" data-section="directory">Browse FAQs</a>
+        <a href="#faq" class="pill-item" data-section="faq">About</a>
+      </div>
+
+      <div class="nav-controls">
+        <button type="button" id="cmdOpenBtn" class="cmd-btn" title="Quick Search (Ctrl+K)" aria-label="Open Quick Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <span class="cmd-kbd">Ctrl K</span>
+        </button>
+
+        <button type="button" id="drawerOpenBtn" class="round-btn badge-host" title="Saved Answers & History" aria-label="Open Saved Answers">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span id="drawerBadge" class="count-dot hidden">0</span>
+        </button>
+
+        <button type="button" id="motionToggle" class="round-btn" title="Toggle Reduced Motion" aria-label="Toggle Reduced Motion" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M8 12h8"/>
+          </svg>
+        </button>
+
+        <button type="button" id="themeToggle" class="round-btn" title="Switch Light or Dark Mode" aria-label="Switch Theme">
+          <svg id="sunIcon" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="moonIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <!-- ==================== HERO & UNIFIED WORKSPACE ==================== -->
+    <section id="workspace" class="hero-section">
+      <div class="hero-header">
+        <h1 class="hero-title">Instant answers, explained&nbsp;clearly.</h1>
+        <p class="hero-subtitle">Hybrid NLP FAQ studio combining NLTK lemmatization, spell correction, WordNet synonyms, TF-IDF cosine similarity, and BM25 ranking.</p>
+      </div>
+
+      <!-- Unified Rounded Workspace: 2/3 Dark Textured Left + Glass Seam + 1/3 Light Right -->
+      <div class="workspace-shell">
+        <!-- LEFT 2/3: Dark Softly Textured Workspace -->
+        <div class="workspace-left">
+          <div class="workspace-top-row">
+            <!-- Smooth Curved Top-Left Notch holding Mode Switcher -->
+            <div class="notch-tab" aria-label="Workspace Modes">
+              <div class="pill-group mode-pills" id="modePillGroup" role="tablist">
+                <span class="pill-slider" aria-hidden="true"></span>
+                <button type="button" class="pill-item active" data-mode="chat" role="tab" aria-selected="true">Chat</button>
+                <button type="button" class="pill-item" data-mode="kb" role="tab" aria-selected="false">Knowledge Base</button>
+                <button type="button" class="pill-item" data-mode="lab" role="tab" aria-selected="false">NLP Lab</button>
+                <button type="button" class="pill-item" data-mode="analytics" role="tab" aria-selected="false">Analytics</button>
+              </div>
+            </div>
+
+            <!-- Domain Filter Pills -->
+            <div class="pill-group domain-pills" id="domainPillGroup" role="radiogroup" aria-label="FAQ Domain">
+              <span class="pill-slider" aria-hidden="true"></span>
+              <button type="button" class="pill-item active" data-domain="All" aria-checked="true">All</button>
+              <button type="button" class="pill-item" data-domain="SaaS" aria-checked="false">SaaS</button>
+              <button type="button" class="pill-item" data-domain="Campus" aria-checked="false">Campus</button>
+              <button type="button" class="pill-item" data-domain="Billing" aria-checked="false">Billing</button>
+            </div>
+          </div>
+
+          <!-- ========== MODE 1: FAQ CHAT ========== -->
+          <div id="mode-chat" class="mode-panel active">
+            <!-- Live Engine Control & Signal Bar -->
+            <div class="signal-bar" id="chatSignalBar">
+              <div class="signal-left">
+                <span class="node-dot filled" aria-hidden="true"></span>
+                <select id="algoSelect" class="mini-dark-select" title="Select Retrieval Algorithm" aria-label="Retrieval algorithm">
+                  <option value="ensemble">Hybrid Ensemble (TF-IDF + BM25)</option>
+                  <option value="tfidf">TF-IDF Cosine Only</option>
+                  <option value="bm25">BM25Okapi Probabilistic</option>
+                </select>
+              </div>
+
+              <div class="signal-rail" aria-hidden="true">
+                <span class="travel-dot"></span>
+              </div>
+
+              <div class="signal-right">
+                <label class="threshold-wrap" title="Minimum confidence score required to answer">
+                  <span>Min</span>
+                  <input type="range" id="thresholdSlider" min="10" max="60" step="2" value="18" />
+                  <span id="thresholdVal" class="counter-text">18%</span>
+                </label>
+                <button type="button" id="exportChatBtn" class="text-btn" title="Download chat transcript">Export</button>
+                <button type="button" id="clearChatBtn" class="text-btn">Reset</button>
+              </div>
+            </div>
+
+            <!-- Main Chat Pane -->
+            <div class="dark-pane chat-pane">
+              <div id="chatThread" class="chat-thread" aria-live="polite">
+                <div class="msg-row bot">
+                  <div class="msg-bubble bot">
+                    <div class="msg-head">
+                      <span class="small-pill dark">Klara · Ensemble NLP</span>
+                      <span id="faqTotalPill" class="counter-text">24 FAQs indexed</span>
+                    </div>
+                    <p class="msg-text">
+                      Ask anything naturally—even with typos or synonyms like "money back" or "enble 2fa". Every reply shows its TF-IDF, BM25, and WordNet synonym breakdown live on the right.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick-Ask Starter Chips -->
+              <div id="quickChipsRow" class="quick-chips">
+                <button type="button" class="quick-chip" data-ask="how to enble 2fa authenicator?">Typo test: 2FA</button>
+                <button type="button" class="quick-chip" data-ask="I want my money back for an order">Synonym test: Refund</button>
+                <button type="button" class="quick-chip" data-ask="What is the minimum attendance needed for exams?">Exam attendance</button>
+                <button type="button" class="quick-chip" data-ask="How to apply for an internship NOC?">Internship NOC</button>
+              </div>
+
+              <!-- Input Bar -->
+              <form id="chatForm" class="chat-composer" autocomplete="off">
+                <button type="button" id="micBtn" class="round-btn dark" title="Ask by voice" aria-label="Voice input">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" y1="19" x2="12" y2="23"/>
+                    <line x1="8" y1="23" x2="16" y2="23"/>
+                  </svg>
+                </button>
+                <input
+                  type="text"
+                  id="chatInput"
+                  placeholder="Ask any question…"
+                  maxlength="400"
+                  aria-label="Ask a question"
+                />
+                <button type="submit" id="sendBtn" class="teal-btn">Ask</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- ========== MODE 2: KNOWLEDGE BASE MANAGER ========== -->
+          <div id="mode-kb" class="mode-panel">
+            <div class="kb-grid">
+              <!-- Add FAQ Form -->
+              <div class="dark-pane kb-form-pane">
+                <div class="pane-meta-row">
+                  <span class="small-pill dark">Add or import FAQs</span>
+                  <div class="kb-head-btns">
+                    <label class="small-pill action" for="kbImportInput" title="Import .json, .csv, .txt or .md Q&A file">
+                      Import File
+                      <input type="file" id="kbImportInput" accept=".json,.csv,.txt,.md" hidden />
+                    </label>
+                    <a href="/api/faqs/export" class="small-pill dark link-pill">Export</a>
+                  </div>
+                </div>
+
+                <form id="addFaqForm" class="kb-form">
+                  <input type="text" id="newFaqQ" class="dark-field" placeholder="Question (e.g., How do I book a hostel room?)" required />
+                  <textarea id="newFaqA" class="dark-field" rows="4" placeholder="Clear answer…" required></textarea>
+                  <div class="kb-row-2">
+                    <select id="newFaqCat" class="dark-select" aria-label="Category">
+                      <option value="SaaS">SaaS</option>
+                      <option value="Campus">Campus</option>
+                      <option value="Billing">Billing</option>
+                      <option value="Custom">Custom</option>
+                    </select>
+                    <input type="text" id="newFaqTags" class="dark-field" placeholder="Tags (comma separated)" />
+                  </div>
+                  <button type="submit" class="teal-btn full-w">Save & Re-index NLP Model</button>
+                </form>
+              </div>
+
+              <!-- Live FAQ List -->
+              <div class="dark-pane kb-list-pane">
+                <div class="pane-meta-row">
+                  <span id="kbVocabPill" class="small-pill dark">Indexed entries</span>
+                  <input type="search" id="kbSearchInput" class="kb-mini-search" placeholder="Filter FAQs…" aria-label="Filter indexed FAQs" />
+                </div>
+                <div id="kbList" class="kb-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== MODE 3: NLP PIPELINE LAB ========== -->
+          <div id="mode-lab" class="mode-panel">
+            <div class="dark-pane lab-pane">
+              <div class="lab-composer">
+                <input
+                  type="text"
+                  id="labInput"
+                  class="dark-field"
+                  placeholder="Enter a sentence to inspect spell-check, WordNet synonyms, TF-IDF & BM25…"
+                  value="how to get my money back for a returnned item?"
+                />
+                <button type="button" id="labAnalyzeBtn" class="teal-btn">Inspect NLP</button>
+              </div>
+
+              <div class="lab-steps">
+                <div class="lab-step-card">
+                  <span class="lab-step-num">01 · Cleaned & Spell-Check</span>
+                  <div id="labClean" class="lab-val">—</div>
+                  <div id="labSpell" class="token-row"></div>
+                </div>
+                <div class="lab-step-card">
+                  <span class="lab-step-num">02 · NLTK Tokens</span>
+                  <div id="labTokens" class="token-row"></div>
+                </div>
+                <div class="lab-step-card">
+                  <span class="lab-step-num">03 · Lemmas & WordNet Synonyms</span>
+                  <div id="labLemmas" class="token-row"></div>
+                </div>
+              </div>
+
+              <div class="lab-rank-wrap">
+                <span class="lab-step-num">04 · Top Ensemble Rankings (Word Cosine · BM25 · Char Cosine)</span>
+                <div id="labRankings" class="lab-rankings"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== MODE 4: ANALYTICS & KNOWLEDGE GAPS ========== -->
+          <div id="mode-analytics" class="mode-panel">
+            <div class="dark-pane analytics-pane">
+              <div class="metrics-row">
+                <div class="metric-tile">
+                  <span class="metric-label">Queries asked</span>
+                  <span id="statTotalQ" class="metric-val">0</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-label">Avg confidence</span>
+                  <span id="statAvgConf" class="metric-val">0%</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-label">Match rate</span>
+                  <span id="statMatchRate" class="metric-val">0%</span>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-label">Helpful rating</span>
+                  <span id="statSatisfaction" class="metric-val">100%</span>
+                </div>
+              </div>
+
+              <div class="analytics-split">
+                <div class="analytics-subcard">
+                  <span class="lab-step-num">Topic distribution</span>
+                  <div id="statDomainBars" class="domain-bars">
+                    <span class="counter-text">Ask a few questions to populate topic analytics.</span>
+                  </div>
+                </div>
+
+                <div class="analytics-subcard">
+                  <span class="lab-step-num">Knowledge gaps (Unanswered / Downvoted)</span>
+                  <div id="statGapsList" class="gaps-list">
+                    <span class="counter-text">No unanswered gaps detected yet.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT 1/3: Light Companion Panel (Live Match Inspector + Recent Queries) -->
+        <aside class="workspace-right" aria-label="Live Match Inspector and Recent Queries">
+          <div class="companion-block inspector-block">
+            <div class="companion-head">
+              <span class="small-pill light">Match inspector</span>
+              <span id="matchConfPill" class="small-pill teal-tint">Idle</span>
+            </div>
+
+            <div class="conf-meter-wrap">
+              <div class="conf-track">
+                <div id="matchConfFill" class="conf-fill"></div>
+              </div>
+              <div id="matchMetaLine" class="inspector-meta">Ask a question to inspect its live score breakdown.</div>
+            </div>
+
+            <!-- Live 3-Signal Score Breakdown -->
+            <div id="signalBreakdown" class="signal-pills hidden">
+              <span id="sigWord" class="sig-pill">Cosine 0%</span>
+              <span id="sigBm25" class="sig-pill">BM25 0%</span>
+              <span id="sigChar" class="sig-pill">Fuzzy 0%</span>
+            </div>
+
+            <div class="inspector-detail">
+              <div class="inspector-label">Matched FAQ</div>
+              <div id="matchMatchedQ" class="inspector-q">Waiting for your first question…</div>
+            </div>
+
+            <div class="inspector-detail">
+              <div class="inspector-label">Matched tokens & synonyms</div>
+              <div id="matchTokensWrap" class="inspector-tokens">
+                <span class="token-chip muted">lemmatization</span>
+                <span class="token-chip muted">wordnet</span>
+                <span class="token-chip muted">bm25</span>
+              </div>
+            </div>
+
+            <div id="runnerUpBlock" class="inspector-detail hidden">
+              <div class="inspector-label">Related questions</div>
+              <div id="matchRunnersWrap" class="runner-list"></div>
+            </div>
+          </div>
+
+          <hr class="companion-divider" />
+
+          <!-- Recent Query Journeys -->
+          <div class="companion-block history-block">
+            <div class="companion-head">
+              <span class="small-pill light">Recent questions</span>
+              <button type="button" id="openDrawerInlineBtn" class="text-btn light">View all</button>
+            </div>
+
+            <div id="recentQueriesList" class="journey-history-list">
+              <div class="journey-empty">Your recent questions and match scores appear here.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== ARCHITECTURE (QUIET FLAT CARDS) ==================== -->
+    <section id="features" class="section-block reveal">
+      <div class="section-head">
+        <span class="small-pill">Architecture</span>
+        <h2>Ensemble NLP retrieval, transparent at&nbsp;every&nbsp;step.</h2>
+      </div>
+
+      <div class="features-grid">
+        <article class="quiet-card">
+          <h3>Spell correction & WordNet</h3>
+          <p>Detects misspelled keywords against the indexed vocabulary and expands query lemmas with WordNet and domain synonyms so "money back" finds refunds instantly.</p>
+          <button type="button" class="card-link-btn try-query-btn" data-try-q="how to enble 2fa authenicator on my accnt?">Test typo correction →</button>
+        </article>
+
+        <article class="quiet-card">
+          <h3>TF-IDF Cosine + BM25 Ensemble</h3>
+          <p>Blends vector-space TF-IDF cosine similarity, probabilistic BM25Okapi ranking, and character n-grams—and lets you switch algorithms live.</p>
+          <button type="button" class="card-link-btn jump-mode-btn" data-jump-mode="lab">Compare scores in NLP Lab →</button>
+        </article>
+
+        <article class="quiet-card">
+          <h3>Self-learning gap tracker</h3>
+          <p>Thumbs-up and thumbs-down votes tune FAQ relevance in real time, while unanswered questions appear in Analytics with one-click FAQ creation.</p>
+          <button type="button" class="card-link-btn jump-mode-btn" data-jump-mode="analytics">Open Analytics →</button>
+        </article>
+
+        <article class="quiet-card">
+          <h3>Multi-format knowledge base</h3>
+          <p>Upload JSON, CSV, or plain Q:/A: Markdown and text documents to rebuild the vocabulary, IDF weights, and TF-IDF matrices without restarting.</p>
+          <button type="button" class="card-link-btn jump-mode-btn" data-jump-mode="kb">Manage Knowledge Base →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SEARCHABLE FAQ DIRECTORY ==================== -->
+    <section id="directory" class="section-block reveal">
+      <div class="section-head">
+        <span class="small-pill">Browse FAQs</span>
+        <h2>Tap any question to ask&nbsp;Klara.</h2>
+      </div>
+
+      <div class="dir-bar quiet-card">
+        <input type="search" id="faqDirSearch" class="dir-search" placeholder="Search questions, answers, or tags…" aria-label="Search FAQs" />
+        <div class="region-chips" id="faqDirFilters">
+          <button type="button" class="filter-chip active" data-cat="All">All</button>
+          <button type="button" class="filter-chip" data-cat="SaaS">SaaS</button>
+          <button type="button" class="filter-chip" data-cat="Campus">Campus</button>
+          <button type="button" class="filter-chip" data-cat="Billing">Billing</button>
+        </div>
+      </div>
+
+      <div id="faqDirGrid" class="faq-dir-grid"></div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section id="faq" class="section-block reveal">
+      <div class="section-head">
+        <span class="small-pill">About</span>
+        <h2>Common questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item quiet-card">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Why combine TF-IDF Cosine Similarity with BM25Okapi?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>TF-IDF cosine captures phrase direction well, while BM25Okapi handles term frequency saturation and document length normalization better. Blending both with character n-grams yields higher accuracy across short and messy queries.</p>
+          </div>
+        </div>
+
+        <div class="faq-item quiet-card">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>How does the self-learning feedback loop work?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>Marking an answer helpful applies a small positive relevance boost to that FAQ, while marking it unhelpful logs the query under Analytics -> Knowledge Gaps so you can turn it into a dedicated FAQ in one click.</p>
+          </div>
+        </div>
+
+        <div class="faq-item quiet-card">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>What file formats can I import into the Knowledge Base?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>You can import structured JSON arrays, CSV spreadsheets with question/answer columns, or plain TXT and Markdown files formatted with Q: and A: lines.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quiet Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">Klara</span>
+        <p>Advanced NLP FAQ Studio built with Python, FastAPI, NLTK, BM25, and scikit-learn for CodeAlpha AI Internship (Task 2).</p>
+      </div>
+      <div class="footer-links">
+        <a href="#workspace">Assistant</a>
+        <a href="#features">Architecture</a>
+        <a href="#directory">Browse FAQs</a>
+        <a href="#faq">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Bottom Dock -->
+  <nav class="mobile-dock liquid-glass" aria-label="Mobile Navigation">
+    <a href="#workspace" class="dock-item active" data-dock="workspace">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Chat</span>
+    </a>
+    <a href="#directory" class="dock-item" data-dock="directory">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>FAQs</span>
+    </a>
+    <button type="button" id="mobileLabBtn" class="dock-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span>Lab</span>
+    </button>
+    <button type="button" id="mobileDrawerBtn" class="dock-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <span>Saved</span>
+    </button>
+    <button type="button" id="mobileCmdBtn" class="dock-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Search</span>
+    </button>
+  </nav>
+
+  <!-- Floating Slide-Over Library Drawer -->
+  <div id="drawerBackdrop" class="overlay-backdrop hidden"></div>
+  <aside id="memoryDrawer" class="glass-drawer liquid-glass" aria-label="Saved Answers and History" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Library</h2>
+      <button type="button" id="drawerCloseBtn" class="round-btn" aria-label="Close library">×</button>
+    </div>
+
+    <div class="pill-group drawer-tabs" id="drawerTabGroup">
+      <span class="pill-slider" aria-hidden="true"></span>
+      <button type="button" class="pill-item active" data-drawer-tab="saved">Saved <span id="savedCount" class="inline-count">0</span></button>
+      <button type="button" class="pill-item" data-drawer-tab="history">History</button>
+    </div>
+
+    <div id="drawerSavedPane" class="drawer-pane active">
+      <div class="drawer-bar">
+        <span class="muted-note">Bookmarked answers</span>
+        <button type="button" id="exportSavedBtn" class="text-btn">Export JSON</button>
+      </div>
+      <div id="savedList" class="drawer-list empty">Star any chatbot answer to keep it here.</div>
+    </div>
+
+    <div id="drawerHistoryPane" class="drawer-pane">
+      <div class="drawer-bar">
+        <span class="muted-note">Recent queries</span>
+        <button type="button" id="clearHistoryBtn" class="text-btn">Clear all</button>
+      </div>
+      <div id="historyList" class="drawer-list empty">Questions you ask appear here for quick replay.</div>
+    </div>
+  </aside>
+
+  <!-- Floating Command Bar (Ctrl + K) -->
+  <div id="cmdBackdrop" class="overlay-backdrop hidden"></div>
+  <div id="cmdModal" class="cmd-modal liquid-glass hidden" role="dialog" aria-modal="true" aria-label="Quick Search">
+    <div class="cmd-search-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="cmdInput" placeholder="Search any FAQ, mode, or action…" autocomplete="off" />
+      <kbd>ESC</kbd>
+    </div>
+    <div id="cmdList" class="cmd-list" role="listbox"></div>
+  </div>
+
+  <!-- Floating Klara Scroll Icon -->
+  <button type="button" id="floatingBrandBtn" class="floating-brand-btn liquid-glass" title="Back to Assistant" aria-label="Back to top">
+    <span class="floating-brand-core" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        <path d="M8 9h8M8 13h5" />
+      </svg>
+    </span>
+  </button>
+
+  <!-- Floating Toast -->
+  <div id="toast" class="toast liquid-glass" role="status" aria-live="polite"></div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

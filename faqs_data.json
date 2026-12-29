@@ -1,0 +1,170 @@
+[
+  {
+    "id": "faq-01",
+    "category": "SaaS",
+    "question": "How do I reset my account password?",
+    "answer": "Click 'Forgot Password' on the sign-in screen, enter your registered email address, and open the time-limited reset link sent to your inbox within two minutes.",
+    "tags": ["password", "login", "reset", "account", "locked"]
+  },
+  {
+    "id": "faq-02",
+    "category": "SaaS",
+    "question": "How do I enable two-factor authentication (2FA)?",
+    "answer": "Go to Settings -> Security -> Two-Factor Authentication. Scan the QR code using Google Authenticator or Authy, enter the 6-digit code, and store your backup recovery codes safely.",
+    "tags": ["2fa", "security", "otp", "authenticator", "protection"]
+  },
+  {
+    "id": "faq-03",
+    "category": "SaaS",
+    "question": "Can I export all of my workspace data?",
+    "answer": "Yes. Open Settings -> Data & Privacy and select 'Export Archive'. Your projects, notes, and history are packaged into a downloadable JSON and CSV bundle.",
+    "tags": ["export", "download", "backup", "json", "privacy"]
+  },
+  {
+    "id": "faq-04",
+    "category": "SaaS",
+    "question": "How do I invite teammates to collaborate?",
+    "answer": "Open your workspace menu, select 'Members', enter your teammate's email address, and assign either Viewer or Editor permissions. They will receive an instant invite link.",
+    "tags": ["team", "invite", "share", "collaborate", "members"]
+  },
+  {
+    "id": "faq-05",
+    "category": "SaaS",
+    "question": "Does the app work offline?",
+    "answer": "You can view cached records and draft entries offline. Any edits sync automatically as soon as your internet connection returns.",
+    "tags": ["offline", "internet", "sync", "connection", "cache"]
+  },
+  {
+    "id": "faq-06",
+    "category": "SaaS",
+    "question": "How do I delete my account permanently?",
+    "answer": "Navigate to Settings -> Account -> Danger Zone and click 'Delete Account'. You will be asked to confirm your password, and all personal data is purged within 7 days.",
+    "tags": ["delete", "remove", "close", "deactivate", "account"]
+  },
+  {
+    "id": "faq-07",
+    "category": "SaaS",
+    "question": "Where can I generate an API key for developers?",
+    "answer": "Visit Settings -> Developer Tools -> API Keys and click 'Create New Key'. Copy the secret immediately, store it in an environment variable (.env), and never expose it in frontend code.",
+    "tags": ["api", "key", "token", "developer", "integration"]
+  },
+  {
+    "id": "faq-08",
+    "category": "SaaS",
+    "question": "Why am I not receiving verification emails?",
+    "answer": "Check your Spam or Promotions folder first, ensure your inbox is not full, and whitelist no-reply@klara.app. You can request a fresh verification link every 60 seconds.",
+    "tags": ["email", "verification", "spam", "inbox", "code"]
+  },
+  {
+    "id": "faq-09",
+    "category": "Campus",
+    "question": "How do I download my semester grade card or marksheet?",
+    "answer": "Log in to the Student Portal using your enrollment ID, open the 'Examinations' tab, select your semester, and click 'Download Official PDF Grade Card'.",
+    "tags": ["grades", "sgpa", "cgpa", "marksheet", "result", "exam"]
+  },
+  {
+    "id": "faq-10",
+    "category": "Campus",
+    "question": "What is the minimum attendance required for semester exams?",
+    "answer": "Students must maintain at least 75% attendance across lectures and lab sessions to qualify for end-semester examinations. Medical condonations require verified documentation submitted before deadlines.",
+    "tags": ["attendance", "75", "exam", "eligibility", "medical"]
+  },
+  {
+    "id": "faq-11",
+    "category": "Campus",
+    "question": "How do I apply for an internship NOC (No Objection Certificate)?",
+    "answer": "Submit your offer letter through the Training & Placement cell portal along with your department coordinator's approval. Digital NOCs are typically issued within 3 working days.",
+    "tags": ["internship", "noc", "placement", "certificate", "offer"]
+  },
+  {
+    "id": "faq-12",
+    "category": "Campus",
+    "question": "What are the central library hours and borrowing limits?",
+    "answer": "The central library operates Monday through Saturday from 8:30 AM to 8:00 PM. Undergraduate students can borrow up to 4 books for 14 days and renew them once online.",
+    "tags": ["library", "books", "timing", "hours", "borrow"]
+  },
+  {
+    "id": "faq-13",
+    "category": "Campus",
+    "question": "How do I connect my laptop to the campus Wi-Fi?",
+    "answer": "Connect to the 'Campus-Secure' SSID and sign in using your university email and portal password. Each student account supports up to two registered devices.",
+    "tags": ["wifi", "internet", "network", "laptop", "login"]
+  },
+  {
+    "id": "faq-14",
+    "category": "Campus",
+    "question": "How can I apply for a scholarship or tuition fee waiver?",
+    "answer": "Open the Financial Aid section on the student portal during the first month of the academic year, upload income and merit documents, and track approval status online.",
+    "tags": ["scholarship", "waiver", "fees", "financial", "aid"]
+  },
+  {
+    "id": "faq-15",
+    "category": "Campus",
+    "question": "How do I register for university hackathons and tech clubs?",
+    "answer": "Visit the Student Activity Center page or contact your department's club coordinator. Most technical clubs open registration at the start of every semester with zero joining fee.",
+    "tags": ["hackathon", "club", "events", "register", "coding"]
+  },
+  {
+    "id": "faq-16",
+    "category": "Campus",
+    "question": "What should I do if I lose my student ID card?",
+    "answer": "Report the lost ID at the Administrative Office or online portal immediately to deactivate library access, pay the nominal replacement fee, and collect a reissued card within 5 days.",
+    "tags": ["id", "card", "lost", "replace", "student"]
+  },
+  {
+    "id": "faq-17",
+    "category": "Billing",
+    "question": "How do I track my order delivery status?",
+    "answer": "Open 'My Orders', select the item, and click 'Track Shipment'. You will see live carrier checkpoints and an estimated delivery window.",
+    "tags": ["track", "order", "delivery", "shipping", "status"]
+  },
+  {
+    "id": "faq-18",
+    "category": "Billing",
+    "question": "What is your return and refund policy?",
+    "answer": "Unused items in original packaging can be returned within 14 days of delivery. Refunds are credited back to your original payment method within 5 to 7 business days after inspection.",
+    "tags": ["return", "refund", "money", "policy", "exchange"]
+  },
+  {
+    "id": "faq-19",
+    "category": "Billing",
+    "question": "How do I cancel an order before it ships?",
+    "answer": "Go to 'My Orders', choose the pending order, and tap 'Cancel Order'. If the package has already been dispatched, you can refuse delivery or initiate a return once it arrives.",
+    "tags": ["cancel", "order", "stop", "shipment", "pending"]
+  },
+  {
+    "id": "faq-20",
+    "category": "Billing",
+    "question": "Which payment methods are accepted?",
+    "answer": "We accept UPI, RuPay, Visa, Mastercard, Net Banking, and major digital wallets. All transactions are processed over encrypted TLS connections.",
+    "tags": ["payment", "upi", "card", "visa", "netbanking", "pay"]
+  },
+  {
+    "id": "faq-21",
+    "category": "Billing",
+    "question": "Where can I download my GST tax invoice?",
+    "answer": "Open 'My Orders', select a completed order, and click 'Download Invoice'. For business GST credits, add your GSTIN under Billing Settings before checkout.",
+    "tags": ["invoice", "receipt", "gst", "bill", "tax", "pdf"]
+  },
+  {
+    "id": "faq-22",
+    "category": "Billing",
+    "question": "Why was my payment deducted even though the order failed?",
+    "answer": "When a bank authorization times out, the hold is automatically reversed by your payment gateway within 24 to 72 hours. Share your transaction reference ID with support if it takes longer.",
+    "tags": ["payment", "failed", "deducted", "bank", "reversed", "stuck"]
+  },
+  {
+    "id": "faq-23",
+    "category": "Billing",
+    "question": "How do I apply a promo or student discount code?",
+    "answer": "At checkout, expand 'Have a coupon code?', enter your promo code, and click 'Apply'. Discounts reflect immediately before you confirm payment.",
+    "tags": ["coupon", "promo", "discount", "code", "student", "offer"]
+  },
+  {
+    "id": "faq-24",
+    "category": "Billing",
+    "question": "How can I contact human customer support?",
+    "answer": "Email support@klara.app or start a live ticket from the Help Center between 9:00 AM and 9:00 PM IST. Include your order or account ID for faster resolution.",
+    "tags": ["support", "contact", "help", "agent", "human", "email"]
+  }
+]
